@@ -1,0 +1,38 @@
+[
+  {
+    "incident_keyword": "Disk Space Exhaustion",
+    "root_cause": "Log files completely filled the /var partition.",
+    "resolution": "Cleared old log files and set up log rotation via logrotate.",
+    "preventive_actions": ["Implement aggressive log rotation", "Add Datadog alert for disk usage > 85%"]
+  },
+  {
+    "incident_keyword": "Connection Pool Exhaustion",
+    "root_cause": "A recent deployment introduced a database connection leak in the reporting module.",
+    "resolution": "Rolled back the reporting module to previous version and restarted the database service.",
+    "preventive_actions": ["Fix connection leak in code", "Set connection timeout limits on DB pool"]
+  },
+  {
+    "incident_keyword": "CrashLoopBackOff",
+    "root_cause": "Pod requested more memory than the configured limit due to a memory leak in caching layer.",
+    "resolution": "Increased memory limits in deployment.yaml temporarily and restarted the pod.",
+    "preventive_actions": ["Fix memory leak", "Implement HPA based on memory metrics"]
+  },
+  {
+    "incident_keyword": "NGINX Service Down",
+    "root_cause": "Configuration syntax error prevented NGINX from starting.",
+    "resolution": "Fixed the configuration syntax error and restarted the service.",
+    "preventive_actions": ["Add pre-commit hook to test NGINX config syntax", "Automate config deployments"]
+  },
+  {
+    "incident_keyword": "SSL Certificate Expired",
+    "root_cause": "Manual certificate renewal process was forgotten.",
+    "resolution": "Renewed and installed the SSL certificate manually.",
+    "preventive_actions": ["Implement Certbot for automatic renewals", "Add alert for certificates expiring in 30 days"]
+  },
+  {
+    "incident_keyword": "High CPU Utilization",
+    "root_cause": "Heavy unoptimized query running on analytics database.",
+    "resolution": "Killed the rogue query and optimized the database indexes.",
+    "preventive_actions": ["Optimize heavy queries", "Implement query timeouts"]
+  }
+]

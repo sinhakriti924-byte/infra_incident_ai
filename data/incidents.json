@@ -1,0 +1,56 @@
+[
+  {
+    "id": "INC10001",
+    "title": "VM stopped due to Disk Space Exhaustion",
+    "priority": "P1",
+    "status": "Open",
+    "host": "vm-prod-01",
+    "service": "Payment API",
+    "assigned_group": "Infrastructure"
+  },
+  {
+    "id": "INC10002",
+    "title": "Database Connection Pool Exhaustion",
+    "priority": "P1",
+    "status": "Open",
+    "host": "db-prod-02",
+    "service": "Database",
+    "assigned_group": "DBA"
+  },
+  {
+    "id": "INC10003",
+    "title": "Kubernetes CrashLoopBackOff",
+    "priority": "P2",
+    "status": "Open",
+    "host": "k8s-cluster-01",
+    "service": "Microservices",
+    "assigned_group": "Platform"
+  },
+  {
+    "id": "INC10004",
+    "title": "NGINX Service Down",
+    "priority": "P2",
+    "status": "Open",
+    "host": "web-prod",
+    "service": "Web Server",
+    "assigned_group": "Web Ops"
+  },
+  {
+    "id": "INC10005",
+    "title": "SSL Certificate Expired",
+    "priority": "P2",
+    "status": "Open",
+    "host": "portal-prod",
+    "service": "User Portal",
+    "assigned_group": "Security"
+  },
+  {
+    "id": "INC10006",
+    "title": "High CPU Utilization",
+    "priority": "P3",
+    "status": "Open",
+    "host": "analytics-prod",
+    "service": "Analytics Engine",
+    "assigned_group": "Data Ops"
+  }
+]

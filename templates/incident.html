@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Incident Details - {{ incident.id }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #1e1e1e; color: #d4d4d4; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .incident-table-container { background-color: #252526; border: 1px solid #3e3e42; margin-top: 20px; }
+        .incident-table-header { background-color: #333337; padding: 10px 15px; font-weight: bold; border-bottom: 1px solid #3e3e42; color: #fff; }
+        .incident-table { width: 100%; border-collapse: collapse; }
+        .incident-table th, .incident-table td { padding: 12px 15px; border-bottom: 1px solid #3e3e42; vertical-align: top; }
+        .incident-table th { width: 25%; color: #d4d4d4; font-weight: 600; text-align: left; }
+        .incident-table td { width: 75%; color: #cccccc; }
+        .alert-summary { font-size: 0.9em; margin-bottom: 10px; color: #c8c8c8; }
+        .datadog-link { color: #ce9178; text-decoration: none; display: block; margin-bottom: 15px; }
+        .alert-detail { font-size: 0.85em; color: #9cdcfe; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+<div class="container mt-5">
+    <p>Infra Root Agent calls Sub agent Service Now KB Agent and brings all info in HTML tabular format similar to shown below. Save Incident Info in memory.</p>
+    
+    <div class="incident-table-container">
+        <div class="incident-table-header">
+            Incident details for {{ incident.id }}:
+        </div>
+        <table class="incident-table">
+            <tr>
+                <th>Ticket Number</th>
+                <td>{{ incident.id }}</td>
+            </tr>
+            <tr>
+                <th>Incident sys_id</th>
+                <td>{{ incident.sys_id | default('84f687d247f9035487a54749116d433f') }}</td>
+            </tr>
+            <tr>
+                <th>Short Description</th>
+                <td>{{ incident.title }} - {{ incident.service }}</td>
+            </tr>
+            <tr>
+                <th>Description</th>
+                <td>
+                    <div class="alert-summary">Alert summary: 5 alerts from 1 sources over 1 hour | Grouped by env</div>
+                    <a href="#" class="datadog-link">View Datadog Case</a>
+                    <div class="alert-detail">Alert 1: Anomaly - {{ incident.service }}: Resource charge_otel{{ incident.service | lower | replace(' ', '') }} has a high error rate (Start Time: 2026-07-03 03:28:28 UTC)</div>
+                    <div class="alert-detail">Alert 2: Latency SLO monitor on {{ incident.host }} on http.status_code:200,service:{{ incident.host }} (Start Time: 2026-07-03 03:20:37 UTC)</div>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+</body>
+</html>

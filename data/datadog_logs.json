@@ -1,0 +1,65 @@
+{
+  "INC10001": {
+    "logs": [
+      "Filesystem utilization reached 100%",
+      "No space left on device",
+      "Filesystem mounted read-only",
+      "Health check failed"
+    ],
+    "metrics": {
+      "disk_usage_percent": 100,
+      "cpu_percent": 42,
+      "memory_percent": 61
+    }
+  },
+  "INC10002": {
+    "logs": [
+      "Hikari Pool timeout",
+      "Connection Pool Exhausted",
+      "Waiting for Connection",
+      "Database timeout"
+    ],
+    "metrics": {
+      "connections": 100,
+      "maximum_connections": 100,
+      "average_response_time_sec": 8
+    }
+  },
+  "INC10003": {
+    "logs": [
+      "OOMKilled",
+      "CrashLoopBackOff"
+    ],
+    "metrics": {
+      "restart_count": 15,
+      "memory_usage_percent": 98
+    }
+  },
+  "INC10004": {
+    "logs": [
+      "nginx: [emerg] bind() to 0.0.0.0:80 failed (98: Address already in use)",
+      "Service down"
+    ],
+    "metrics": {
+      "active_connections": 0
+    }
+  },
+  "INC10005": {
+    "logs": [
+      "SSL certificate problem: certificate has expired"
+    ],
+    "metrics": {
+      "days_to_expiration": -1
+    }
+  },
+  "INC10006": {
+    "logs": [
+      "CPU steal time high",
+      "Load average > 4.0"
+    ],
+    "metrics": {
+      "cpu_percent": 95,
+      "load_average": 4.5
+    }
+  }
+}
